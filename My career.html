@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human Resource Management | Career Path</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #0a1730;
+      --navy: #0f2247;
+      --navy-panel: #162d5a;
+      --rule: #3a5489;
+      --text: #f5f7fb;
+      --text-muted: #b9c6df;
+      --steel: #8fa9db;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    a { color: var(--text); }
+    a:focus-visible { outline: 3px solid var(--steel); outline-offset: 3px; }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      background: var(--navy-deep);
+      border-bottom: 1px solid var(--rule);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .topbar .name { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; text-decoration: none; }
+    .topbar nav a {
+      margin-left: 1.5rem; text-decoration: none; color: var(--text-muted); font-size: 0.95rem; font-weight: 500;
+    }
+    .topbar nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 6px; }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 5rem 0; border-top: 1px solid var(--rule); }
+    section.hero { border-top: 0; padding: 5.5rem 0 5rem; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; }
+    h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); letter-spacing: -0.01em; max-width: 18ch; }
+    h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); margin-bottom: 1.5rem; }
+    h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    p { margin: 0 0 1.1rem; max-width: 66ch; }
+    .muted { color: var(--text-muted); }
+    .hero .lede { font-family: var(--serif); font-size: 1.35rem; line-height: 1.5; color: var(--text-muted); margin-top: 1.5rem; max-width: 52ch; }
+
+    /* ---------- Career path (a true sequence) ---------- */
+    .path { list-style: none; margin: 2.5rem 0 0; padding: 0; border-left: 2px solid var(--rule); }
+    .path li { position: relative; padding: 0 0 2.25rem 2.25rem; }
+    .path li:last-child { padding-bottom: 0; }
+    .path li::before {
+      content: ""; position: absolute; left: -9px; top: 0.45rem;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--navy); border: 3px solid var(--steel);
+    }
+    .path .when { font-size: 0.95rem; color: var(--steel); font-weight: 600; margin-bottom: 0.15rem; }
+    .path p { margin-bottom: 0; }
+
+    /* ---------- Photos: 2 x 2 grid (only on Experience) ---------- */
+    figure { margin: 0; }
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+    .slot {
+      position: relative; overflow: hidden; aspect-ratio: 4 / 3;
+      background: var(--navy-panel);
+      border: 1.5px dashed var(--steel);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 1rem;
+    }
+    .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .slot-hint { color: var(--text-muted); font-size: 0.9rem; max-width: 28ch; }
+    figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ---------- Experience ---------- */
+    .method { margin-top: 3.5rem; }
+    .method-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+    .method-steps > div { padding: 1.5rem 1.5rem 0 0; }
+    .method-steps > div + div { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+    .method-steps h3 { font-size: 1.2rem; }
+    .method-steps p { font-size: 0.98rem; color: var(--text-muted); }
+    .result {
+      margin-top: 3.5rem; background: var(--navy-panel); border-left: 4px solid var(--steel);
+      padding: 1.75rem 2rem;
+    }
+    .result p:last-child { margin-bottom: 0; }
+
+    /* ---------- Contribution ---------- */
+    .contrib-list { list-style: none; padding: 0; margin: 1.5rem 0 0; max-width: 66ch; }
+    .contrib-list li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+    .contrib-list li:last-child { border-bottom: 1px solid var(--rule); }
+    .contrib-list strong { display: block; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 0.15rem; }
+
+    footer { background: var(--navy-deep); border-top: 1px solid var(--rule); padding: 2rem 0; font-size: 0.92rem; color: var(--text-muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .method-steps { grid-template-columns: 1fr 1fr; }
+      .method-steps > div { padding: 1.5rem 1rem 1.5rem 0; }
+      .method-steps > div + div { border-left: 0; padding-left: 0; }
+      section { padding: 3.5rem 0; }
+      .topbar nav a { margin: 0 1rem 0 0; }
+    }
+    @media (max-width: 560px) {
+      .method-steps { grid-template-columns: 1fr; }
+      .gallery { gap: 0.75rem; }
+      .slot-hint { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="name" href="#top">Younjae Jung</a>
+      <nav aria-label="Page sections">
+        <a href="#path">Career path</a>
+        <a href="#experience">Experience</a>
+        <a href="#contribution">Contribution</a>
+        <a href="index.html">Resume Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>Human resources that works where the problem is.</h1>
+        <p class="lede">
+          I want to build a career in HR management as someone who goes to the team, diagnoses what is
+          holding people back, and stays until the solution works.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== CAREER PATH ===== -->
+    <section id="path">
+      <div class="wrap">
+        <h2>Projected career path</h2>
+        <p class="muted">
+          My plan begins with HR studies at BYU Marriott and leads to my long-term goal of teaching HR at BYU.
+        </p>
+        <ol class="path">
+          <li>
+            <div class="when">Now through Fall 2030</div>
+            <h3>BYU Marriott School of Business, Human Resource Management</h3>
+            <p>Study HR management and develop my leadership skills.</p>
+          </li>
+          <li>
+            <div class="when">After graduation</div>
+            <h3>Military service</h3>
+            <p>Fulfill my mandatory service and keep building leadership and team-management experience.</p>
+          </li>
+          <li>
+            <div class="when">Early career</div>
+            <h3>Entry-level HR role, or doctoral study</h3>
+            <p>Build practical experience in an entry-level HR role, such as an HR generalist or specialist, before pursuing doctoral study.</p>
+          </li>
+          <li>
+            <div class="when">Mid career</div>
+            <h3>Hands-on HR partner for teams</h3>
+            <p>Work directly with struggling teams as an HR business partner or in organizational development, diagnosing problems and improving results.</p>
+          </li>
+          <li>
+            <div class="when">Doctoral degree</div>
+            <h3>Ph.D. in organizational behavior, human resources, or industrial-organizational psychology</h3>
+            <p>Pursue a doctoral degree in organizational behavior, human resources, or industrial-organizational psychology to prepare for a career in university teaching.</p>
+          </li>
+          <li>
+            <div class="when">Long-term goal</div>
+            <h3>HR professor at BYU</h3>
+            <p>Teach and mentor future HR professionals, using both research and real workplace experience.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience">
+      <div class="wrap">
+        <h2>My experience so far</h2>
+
+        <p>
+          As a volunteer missionary, I served in Young Mission Leadership roles. I worked with missionaries
+          across my area, my district, my zone, and the wider mission, and I was responsible for supporting
+          and managing them.
+        </p>
+        <p>
+          The work was not office-based. My most useful contribution was going to the groups that were
+          struggling and working beside them.
+        </p>
+        <div class="gallery">
+          <figure>
+            <div class="slot">
+              <img src="assets/img/1.jpeg" alt="Younjae with a fellow missionary">
+              
+            </div>
+            <figcaption>With a fellow missionary</figcaption>
+          </figure>
+          <figure>
+            <div class="slot">
+              <img src="assets/img/2.jpg" alt="Missionaries gathered for a group photo">
+              
+            </div>
+            <figcaption>Missionaries gathered for a group photo</figcaption>
+          </figure>
+          <figure>
+            <div class="slot">
+              <img src="assets/img/3.jpg" alt="Younjae with missionaries outside">
+              
+            </div>
+            <figcaption>With missionaries outside</figcaption>
+          </figure>
+          <figure>
+            <div class="slot">
+              <img src="assets/img/4.jpg" alt="Younjae and fellow missionaries in the city">
+              
+            </div>
+            <figcaption>With fellow missionaries in the city</figcaption>
+          </figure>
+        </div>
+
+        <div class="method">
+          <h3>How I helped a struggling zone or district</h3>
+          <div class="method-steps">
+            <div>
+              <h3>Join</h3>
+              <p>I spent several days working with the zone or district so I could see its situation first-hand.</p>
+            </div>
+            <div>
+              <h3>Analyze</h3>
+              <p>I identified what was missing and where the group could improve.</p>
+            </div>
+            <div>
+              <h3>Recommend</h3>
+              <p>I gave the missionaries specific actions they could try themselves.</p>
+            </div>
+            <div>
+              <h3>Follow up</h3>
+              <p>I checked in on their progress so they kept a clear purpose and motivation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="result">
+          <h3>What changed</h3>
+          <p>
+            After this process, the missionaries I worked with became more energetic and committed to their work.
+          </p>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTRIBUTION ===== -->
+    <section id="contribution">
+      <div class="wrap">
+        <h2>What I will bring to HR</h2>
+        <p>
+          Many people picture HR as work done at a desk. I want to practice a more hands-on version: the HR
+          professional who joins the team, finds the real problem, proposes a workable solution, and follows
+          through until people feel the difference.
+        </p>
+        <ul class="contrib-list">
+          <li>
+            <strong>Diagnose on the ground</strong>
+            Understand a team's situation by working alongside it, not only by reading reports.
+          </li>
+          <li>
+            <strong>Give actionable solutions</strong>
+            Offer specific steps that people can carry out on their own.
+          </li>
+          <li>
+            <strong>Follow through</strong>
+            Check progress so that improvement lasts and people stay motivated.
+          </li>
+          <li>
+            <strong>Teach the next generation</strong>
+            As a future HR professor, help students learn to solve people problems in practice.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">Younjae Jung | BYU Marriott School of Business &nbsp;|&nbsp; <a href="index.html">Back to Resume Home</a></div>
+  </footer>
+
+</body>
+</html>
